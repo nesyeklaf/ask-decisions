@@ -24,6 +24,10 @@ const decision = z.strictObject({
 
 export const inputSchema = z.strictObject({
   title: label,
+  primary: z.strictObject({
+    decision: id.describe("Required, unconditional decision whose options appear first for direct selection."),
+    language: z.enum(["en", "de"]).optional().describe("Menu controls only. Defaults to English."),
+  }).optional(),
   decisions: z.array(decision).min(1).max(32),
 });
 

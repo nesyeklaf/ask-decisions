@@ -74,3 +74,28 @@ test("MCP without form support does not accept recommendations", async t => {
   const result = await client.callTool({ name: "ask_decisions", arguments: example });
   assert.deepEqual(result.structuredContent, { status: "unsupported" });
 });
+
+test("Pi and MCP expose primary and return the same confirmed option id", async t => {
+  const input = { ...example, primary: { decision: "strategy" } };
+  const confirmed = {
+    status: "accepted",
+    answers: { strategy: "scope", delivery: "plan", persistence: "local", depth: "detailed", autonomy: "plan-only" },
+  };
+  let tool;
+  extension({ registerTool(def) { tool = def; } });
+  assert.ok(tool.parameters.properties.primary);
+  const steps = ["2. ○ Narrow scope", "Confirm selection"];
+  const ctx = { hasUI: true, ui: { select: async (_, rows) => choose(steps, rows) } };
+  assert.deepEqual((await tool.execute("test", input, undefined, undefined, ctx)).details, confirmed);
+  assert.deepEqual(steps, []);
+
+  const client = await connect(t, true);
+  assert.ok((await client.listTools()).tools[0].inputSchema.properties.primary);
+  steps.push("2. ○ Narrow scope", "Confirm selection");
+  client.setRequestHandler(ElicitRequestSchema, ({ params }) => ({
+    action: "accept", content: { choice: choose(steps, params.requestedSchema.properties.choice.enum) },
+  }));
+  const result = await client.callTool({ name: "ask_decisions", arguments: input });
+  assert.deepEqual(result.structuredContent, confirmed);
+  assert.deepEqual(steps, []);
+});

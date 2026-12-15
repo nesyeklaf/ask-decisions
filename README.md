@@ -39,6 +39,29 @@ The tool collects preferences only. It never writes the artifact, contacts a
 provider, or grants permission to do either. Do not request secrets. The host
 may retain tool inputs, responses and dialog text in its history.
 
+## Select a main option directly
+
+Add `"primary": {"decision": "strategy", "language": "en"}` next to `title`
+in [the example](examples/pick.json) to put the four strategies first.
+Selecting **2** changes the overview to:
+
+```text
+1. ○ Map risks (systems + resilience) (recommended)
+2. ● Narrow scope (convergence)
+3. ○ Compare alternatives (divergence)
+4. ○ Draft directly
+5. Edit Deliverable: Implementation plan
+6. Edit Persistence: Local
+7. Edit Depth: Detailed
+8. Edit Autonomy: Plan only
+9. Confirm selection
+10. Cancel
+```
+
+**●** marks the current selection, not the cursor. Selecting a strategy
+redraws the menu, even if it was already selected. Only **Confirm selection**
+returns answers. The host controls keyboard shortcuts.
+
 ## Build from a checkout
 
 Use Node.js 22.19 or newer and npm. From the project root:
@@ -111,11 +134,17 @@ Pass a single object with a `title` and 1–32 `decisions`. A minimal request:
   options with unique ids and labels within that decision. Use short single-line
   titles and labels (1–120 characters). Label comparisons ignore Unicode
   default-ignorable characters such as zero-width spaces and use NFC normalization.
+- **Primary (optional):** `primary.decision` must name a required decision
+  without a `when` condition. Its options appear in input order above the
+  other settings, regardless of priority. `primary.language` sets menu controls
+  to English (`en`, default) or German (`de`), not the supplied labels or host UI.
+  Omit `primary` for the original **Accept all** and **Edit** menu.
 - **Order:** integer `priority`, highest first among decisions whose parents have
   been processed. Ties use input order.
 - **Defaults:** `recommended` is an optional option id. Without it the decision
   starts unanswered. A decision is required unless `required: false`.
-  **Accept all** appears only when all visible required decisions have answers.
+  **Accept all** (or **Confirm selection** with `primary`) appears only when
+  all visible required decisions have answers.
 - **Conditions:** `"when": { "decision": "persistence", "equals": "external" }`
   shows a decision only when its parent is visible and has that option selected.
   Hiding a branch forgets its answers. Showing it again restores its defaults.
