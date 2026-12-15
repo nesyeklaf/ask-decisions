@@ -1,0 +1,39 @@
+{
+  "name": "ask-decisions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Review and edit prioritized, conditional choices in MCP clients and Pi.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.js",
+    "start": "node dist/mcp/index.js"
+  },
+  "pi": {
+    "extensions": [
+      "./dist/pi-extension/index.js"
+    ]
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "overrides": {
+    "@earendil-works/pi-coding-agent": {
+      "minimatch": "11.0.13"
+    }
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@types/node": "24.19.5",
+    "typebox": "1.3.27",
+    "typescript": "6.0.3"
+  }
+}

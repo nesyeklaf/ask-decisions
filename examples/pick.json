@@ -1,0 +1,134 @@
+{
+  "title": "How should we plan the database migration?",
+  "decisions": [
+    {
+      "id": "strategy",
+      "label": "Strategy",
+      "priority": 100,
+      "recommended": "risk",
+      "options": [
+        {
+          "id": "risk",
+          "label": "Map risks (systems + resilience)"
+        },
+        {
+          "id": "scope",
+          "label": "Narrow scope (convergence)"
+        },
+        {
+          "id": "compare",
+          "label": "Compare alternatives (divergence)"
+        },
+        {
+          "id": "direct",
+          "label": "Draft directly"
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "Deliverable",
+      "priority": 90,
+      "recommended": "plan",
+      "options": [
+        {
+          "id": "plan",
+          "label": "Implementation plan"
+        },
+        {
+          "id": "checklist",
+          "label": "Checklist"
+        }
+      ]
+    },
+    {
+      "id": "persistence",
+      "label": "Persistence",
+      "priority": 80,
+      "recommended": "local",
+      "options": [
+        {
+          "id": "chat",
+          "label": "Chat"
+        },
+        {
+          "id": "ephemeral",
+          "label": "Temporary file"
+        },
+        {
+          "id": "local",
+          "label": "Local"
+        },
+        {
+          "id": "repo",
+          "label": "Repository"
+        },
+        {
+          "id": "external",
+          "label": "External"
+        }
+      ]
+    },
+    {
+      "id": "provider",
+      "label": "Provider",
+      "priority": 110,
+      "recommended": "jira",
+      "options": [
+        {
+          "id": "jira",
+          "label": "Jira"
+        },
+        {
+          "id": "gitlab",
+          "label": "GitLab"
+        },
+        {
+          "id": "confluence",
+          "label": "Confluence"
+        },
+        {
+          "id": "openproject",
+          "label": "OpenProject"
+        }
+      ],
+      "when": {
+        "decision": "persistence",
+        "equals": "external"
+      }
+    },
+    {
+      "id": "depth",
+      "label": "Depth",
+      "priority": 70,
+      "recommended": "detailed",
+      "options": [
+        {
+          "id": "brief",
+          "label": "Brief"
+        },
+        {
+          "id": "detailed",
+          "label": "Detailed"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "autonomy",
+      "label": "Autonomy",
+      "priority": 60,
+      "recommended": "plan-only",
+      "options": [
+        {
+          "id": "plan-only",
+          "label": "Plan only"
+        },
+        {
+          "id": "ask",
+          "label": "Ask before each step"
+        }
+      ]
+    }
+  ]
+}
